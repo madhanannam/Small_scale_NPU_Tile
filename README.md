@@ -1,14 +1,15 @@
 # Small_scale_NPU_Tile
 Parameterized SystemVerilog RTL implementation of a small-scale NPU / GEMM accelerator featuring a 2D systolic array of MAC PEs, input SRAMs, output ping-pong SRAM, post-processing vector unit (ReLU, Leaky ReLU), DMA, and CSR.
 
-==================================================================================================================================================================
-================================================================ 
-==================================================================================================================================================================
+NOTE: THERE ARE MISTAHES IN THE ARCH_IMAGE BUT THE PLACEMENT OF THE MODULE ARE PERFECT. ONLY MISTAKES ARE THE CONNECTIONS.
+
+===============================================================================================
+
 
 Small-Scale NPU / GEMM Accelerator (npu-top)
 RTL hardware architecture for a small-scale Neural Processing Unit (NPU) and General Matrix Multiplication (GEMM) accelerator. The design is structured hierarchically into npu-top and npu-tile with a centralized FSM controller (npu-controller / Ctrl) orchestrating external transfers, on-chip memory banks, systolic matrix compute, and post-processing vector stages.
 
-====================================================================================================================                                                                   
+================================================================================================                                                                  
    +-----------------------+           +-------------------------+  
    |       DRAM            |           |           cpu           |  
    +-----------+-----------+           +------------+------------+  
