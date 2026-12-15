@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_tiny_npu_top_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_tiny_npu_top" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="442.942 ns"></ZoomEndTime>
+      <Cursor1Time time="67.059 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="244"></NameColumnWidth>
+      <ValueColumnWidth column_width="267"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="8" />
+   <wvobject type="logic" fp_name="/tb_tiny_npu_top/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="group" fp_name="group139">
+      <obj_property name="label">tb_ports</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axil_awaddr">
+         <obj_property name="ElementShortName">s_axil_awaddr[5:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_awaddr[5:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axil_wdata">
+         <obj_property name="ElementShortName">s_axil_wdata[31:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_wdata[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axil_wstrb">
+         <obj_property name="ElementShortName">s_axil_wstrb[3:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_wstrb[3:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axil_bresp">
+         <obj_property name="ElementShortName">s_axil_bresp[1:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_bresp[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axil_araddr">
+         <obj_property name="ElementShortName">s_axil_araddr[5:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_araddr[5:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axil_rdata">
+         <obj_property name="ElementShortName">s_axil_rdata[31:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_rdata[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axil_rresp">
+         <obj_property name="ElementShortName">s_axil_rresp[1:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_rresp[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/irq_out">
+         <obj_property name="ElementShortName">irq_out</obj_property>
+         <obj_property name="ObjectShortName">irq_out</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/s_axis_tdata">
+         <obj_property name="ElementShortName">s_axis_tdata[63:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tdata[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/s_axis_tvalid">
+         <obj_property name="ElementShortName">s_axis_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tvalid</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/s_axis_tready">
+         <obj_property name="ElementShortName">s_axis_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/s_axis_tlast">
+         <obj_property name="ElementShortName">s_axis_tlast</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tlast</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/m_axis_tdata">
+         <obj_property name="ElementShortName">m_axis_tdata[63:0]</obj_property>
+         <obj_property name="ObjectShortName">m_axis_tdata[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/m_axis_tlast">
+         <obj_property name="ElementShortName">m_axis_tlast</obj_property>
+         <obj_property name="ObjectShortName">m_axis_tlast</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/mat_a">
+         <obj_property name="ElementShortName">mat_a[0:3][0:5][7:0]</obj_property>
+         <obj_property name="ObjectShortName">mat_a[0:3][0:5][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/mat_b">
+         <obj_property name="ElementShortName">mat_b[0:5][0:7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">mat_b[0:5][0:7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/vec_bias">
+         <obj_property name="ElementShortName">vec_bias[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">vec_bias[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/exp_out">
+         <obj_property name="ElementShortName">exp_out[0:3][0:7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">exp_out[0:3][0:7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/rx_rows">
+         <obj_property name="ElementShortName">rx_rows[0:3][63:0]</obj_property>
+         <obj_property name="ObjectShortName">rx_rows[0:3][63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group188">
+      <obj_property name="label">npu_top</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axil_awaddr">
+         <obj_property name="ElementShortName">s_axil_awaddr[5:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_awaddr[5:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axil_wdata">
+         <obj_property name="ElementShortName">s_axil_wdata[31:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_wdata[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axil_wstrb">
+         <obj_property name="ElementShortName">s_axil_wstrb[3:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_wstrb[3:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axil_bresp">
+         <obj_property name="ElementShortName">s_axil_bresp[1:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_bresp[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axil_araddr">
+         <obj_property name="ElementShortName">s_axil_araddr[5:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_araddr[5:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axil_rdata">
+         <obj_property name="ElementShortName">s_axil_rdata[31:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_rdata[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axil_rresp">
+         <obj_property name="ElementShortName">s_axil_rresp[1:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axil_rresp[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/irq_out">
+         <obj_property name="ElementShortName">irq_out</obj_property>
+         <obj_property name="ObjectShortName">irq_out</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/s_axis_tdata">
+         <obj_property name="ElementShortName">s_axis_tdata[63:0]</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tdata[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/s_axis_tvalid">
+         <obj_property name="ElementShortName">s_axis_tvalid</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tvalid</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/s_axis_tready">
+         <obj_property name="ElementShortName">s_axis_tready</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/s_axis_tlast">
+         <obj_property name="ElementShortName">s_axis_tlast</obj_property>
+         <obj_property name="ObjectShortName">s_axis_tlast</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/m_axis_tdata">
+         <obj_property name="ElementShortName">m_axis_tdata[63:0]</obj_property>
+         <obj_property name="ObjectShortName">m_axis_tdata[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/m_axis_tvalid">
+         <obj_property name="ElementShortName">m_axis_tvalid</obj_property>
+         <obj_property name="ObjectShortName">m_axis_tvalid</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/m_axis_tready">
+         <obj_property name="ElementShortName">m_axis_tready</obj_property>
+         <obj_property name="ObjectShortName">m_axis_tready</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/m_axis_tlast">
+         <obj_property name="ElementShortName">m_axis_tlast</obj_property>
+         <obj_property name="ObjectShortName">m_axis_tlast</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/tile_start">
+         <obj_property name="ElementShortName">tile_start</obj_property>
+         <obj_property name="ObjectShortName">tile_start</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/soft_clear">
+         <obj_property name="ElementShortName">soft_clear</obj_property>
+         <obj_property name="ObjectShortName">soft_clear</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/a_base_addr">
+         <obj_property name="ElementShortName">a_base_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">a_base_addr[9:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/b_base_addr">
+         <obj_property name="ElementShortName">b_base_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">b_base_addr[9:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/bias_addr">
+         <obj_property name="ElementShortName">bias_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_addr[7:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/k_len">
+         <obj_property name="ElementShortName">k_len[11:0]</obj_property>
+         <obj_property name="ObjectShortName">k_len[11:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/tile_busy">
+         <obj_property name="ElementShortName">tile_busy</obj_property>
+         <obj_property name="ObjectShortName">tile_busy</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/tile_done">
+         <obj_property name="ElementShortName">tile_done</obj_property>
+         <obj_property name="ObjectShortName">tile_done</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/relu_en">
+         <obj_property name="ElementShortName">relu_en</obj_property>
+         <obj_property name="ObjectShortName">relu_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/leaky_en">
+         <obj_property name="ElementShortName">leaky_en</obj_property>
+         <obj_property name="ObjectShortName">leaky_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/is_signed">
+         <obj_property name="ElementShortName">is_signed</obj_property>
+         <obj_property name="ObjectShortName">is_signed</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/scale_mult">
+         <obj_property name="ElementShortName">scale_mult[31:0]</obj_property>
+         <obj_property name="ObjectShortName">scale_mult[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/scale_shift">
+         <obj_property name="ElementShortName">scale_shift[4:0]</obj_property>
+         <obj_property name="ObjectShortName">scale_shift[4:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/dma_target_sel">
+         <obj_property name="ElementShortName">dma_target_sel[1:0]</obj_property>
+         <obj_property name="ObjectShortName">dma_target_sel[1:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/dma_start_addr">
+         <obj_property name="ElementShortName">dma_start_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">dma_start_addr[9:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/dma_addr_load">
+         <obj_property name="ElementShortName">dma_addr_load</obj_property>
+         <obj_property name="ObjectShortName">dma_addr_load</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/a_wr_en">
+         <obj_property name="ElementShortName">a_wr_en</obj_property>
+         <obj_property name="ObjectShortName">a_wr_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/b_wr_en">
+         <obj_property name="ElementShortName">b_wr_en</obj_property>
+         <obj_property name="ObjectShortName">b_wr_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/bias_wr_en">
+         <obj_property name="ElementShortName">bias_wr_en</obj_property>
+         <obj_property name="ObjectShortName">bias_wr_en</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/a_wr_addr">
+         <obj_property name="ElementShortName">a_wr_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">a_wr_addr[9:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/a_wr_data">
+         <obj_property name="ElementShortName">a_wr_data[31:0]</obj_property>
+         <obj_property name="ObjectShortName">a_wr_data[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/b_wr_addr">
+         <obj_property name="ElementShortName">b_wr_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">b_wr_addr[9:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/b_wr_data">
+         <obj_property name="ElementShortName">b_wr_data[63:0]</obj_property>
+         <obj_property name="ObjectShortName">b_wr_data[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/bias_wr_addr">
+         <obj_property name="ElementShortName">bias_wr_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_wr_addr[7:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/bias_wr_data">
+         <obj_property name="ElementShortName">bias_wr_data[255:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_wr_data[255:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/rd_bank_valid">
+         <obj_property name="ElementShortName">rd_bank_valid</obj_property>
+         <obj_property name="ObjectShortName">rd_bank_valid</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/rd_bank_sat">
+         <obj_property name="ElementShortName">rd_bank_sat</obj_property>
+         <obj_property name="ObjectShortName">rd_bank_sat</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/rd_row_addr">
+         <obj_property name="ElementShortName">rd_row_addr[1:0]</obj_property>
+         <obj_property name="ObjectShortName">rd_row_addr[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/rd_en">
+         <obj_property name="ElementShortName">rd_en</obj_property>
+         <obj_property name="ObjectShortName">rd_en</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/rd_data_out">
+         <obj_property name="ElementShortName">rd_data_out[63:0]</obj_property>
+         <obj_property name="ObjectShortName">rd_data_out[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/rd_bank_done_ack">
+         <obj_property name="ElementShortName">rd_bank_done_ack</obj_property>
+         <obj_property name="ObjectShortName">rd_bank_done_ack</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group192">
+      <obj_property name="label">input_srams_outputs_to_systolic_array</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_frontend_srams/a_vec_out">
+         <obj_property name="ElementShortName">a_vec_out[0:3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">a_vec_out[0:3][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_frontend_srams/b_vec_out">
+         <obj_property name="ElementShortName">b_vec_out[0:7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">b_vec_out[0:7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_frontend_srams/bias_vec_out">
+         <obj_property name="ElementShortName">bias_vec_out[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_vec_out[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group212">
+      <obj_property name="label">OUTPUT_SRAM</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/ppv_valid_in">
+         <obj_property name="ElementShortName">ppv_valid_in</obj_property>
+         <obj_property name="ObjectShortName">ppv_valid_in</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/ppv_data_in">
+         <obj_property name="ElementShortName">ppv_data_in[63:0]</obj_property>
+         <obj_property name="ObjectShortName">ppv_data_in[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/ppv_sat_in">
+         <obj_property name="ElementShortName">ppv_sat_in</obj_property>
+         <obj_property name="ObjectShortName">ppv_sat_in</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/rd_bank_sat">
+         <obj_property name="ElementShortName">rd_bank_sat</obj_property>
+         <obj_property name="ObjectShortName">rd_bank_sat</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/rd_en">
+         <obj_property name="ElementShortName">rd_en</obj_property>
+         <obj_property name="ObjectShortName">rd_en</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/rd_data_out">
+         <obj_property name="ElementShortName">rd_data_out[63:0]</obj_property>
+         <obj_property name="ObjectShortName">rd_data_out[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/rd_bank_done_ack">
+         <obj_property name="ElementShortName">rd_bank_done_ack</obj_property>
+         <obj_property name="ObjectShortName">rd_bank_done_ack</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank_valid">
+         <obj_property name="ElementShortName">bank_valid[1:0]</obj_property>
+         <obj_property name="ObjectShortName">bank_valid[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank_sat">
+         <obj_property name="ElementShortName">bank_sat[1:0]</obj_property>
+         <obj_property name="ObjectShortName">bank_sat[1:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/wr_bank">
+         <obj_property name="ElementShortName">wr_bank</obj_property>
+         <obj_property name="ObjectShortName">wr_bank</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/rd_bank">
+         <obj_property name="ElementShortName">rd_bank</obj_property>
+         <obj_property name="ObjectShortName">rd_bank</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank0_wr_en">
+         <obj_property name="ElementShortName">bank0_wr_en</obj_property>
+         <obj_property name="ObjectShortName">bank0_wr_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank1_wr_en">
+         <obj_property name="ElementShortName">bank1_wr_en</obj_property>
+         <obj_property name="ObjectShortName">bank1_wr_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank0_rd_en">
+         <obj_property name="ElementShortName">bank0_rd_en</obj_property>
+         <obj_property name="ObjectShortName">bank0_rd_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank1_rd_en">
+         <obj_property name="ElementShortName">bank1_rd_en</obj_property>
+         <obj_property name="ObjectShortName">bank1_rd_en</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank0_rd_data">
+         <obj_property name="ElementShortName">bank0_rd_data[63:0]</obj_property>
+         <obj_property name="ObjectShortName">bank0_rd_data[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/bank1_rd_data">
+         <obj_property name="ElementShortName">bank1_rd_data[63:0]</obj_property>
+         <obj_property name="ObjectShortName">bank1_rd_data[63:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/rd_bank_d">
+         <obj_property name="ElementShortName">rd_bank_d</obj_property>
+         <obj_property name="ObjectShortName">rd_bank_d</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_ping_pong_out/wr_tile_complete">
+         <obj_property name="ElementShortName">wr_tile_complete</obj_property>
+         <obj_property name="ObjectShortName">wr_tile_complete</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group228">
+      <obj_property name="label">PPV</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/relu_en">
+         <obj_property name="ElementShortName">relu_en</obj_property>
+         <obj_property name="ObjectShortName">relu_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/leaky_en">
+         <obj_property name="ElementShortName">leaky_en</obj_property>
+         <obj_property name="ObjectShortName">leaky_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/is_signed">
+         <obj_property name="ElementShortName">is_signed</obj_property>
+         <obj_property name="ObjectShortName">is_signed</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/scale_mult">
+         <obj_property name="ElementShortName">scale_mult[31:0]</obj_property>
+         <obj_property name="ObjectShortName">scale_mult[31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/scale_shift">
+         <obj_property name="ElementShortName">scale_shift[4:0]</obj_property>
+         <obj_property name="ObjectShortName">scale_shift[4:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/systolic_in">
+         <obj_property name="ElementShortName">systolic_in[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">systolic_in[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/bias_in">
+         <obj_property name="ElementShortName">bias_in[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_in[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/data_out">
+         <obj_property name="ElementShortName">data_out[0:7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">data_out[0:7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/sat_flag">
+         <obj_property name="ElementShortName">sat_flag[0:7]</obj_property>
+         <obj_property name="ObjectShortName">sat_flag[0:7]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/stage1_bias">
+         <obj_property name="ElementShortName">stage1_bias[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">stage1_bias[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/stage2_relu">
+         <obj_property name="ElementShortName">stage2_relu[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">stage2_relu[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/stage3_scale">
+         <obj_property name="ElementShortName">stage3_scale[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">stage3_scale[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/stage4_clamp">
+         <obj_property name="ElementShortName">stage4_clamp[0:7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">stage4_clamp[0:7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/stage4_sat">
+         <obj_property name="ElementShortName">stage4_sat[0:7]</obj_property>
+         <obj_property name="ObjectShortName">stage4_sat[0:7]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_post_proc_vec/valid_pipe">
+         <obj_property name="ElementShortName">valid_pipe[3:0]</obj_property>
+         <obj_property name="ObjectShortName">valid_pipe[3:0]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group244">
+      <obj_property name="label">systolic_array</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/en_in">
+         <obj_property name="ElementShortName">en_in</obj_property>
+         <obj_property name="ObjectShortName">en_in</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/clear_acc_in">
+         <obj_property name="ElementShortName">clear_acc_in</obj_property>
+         <obj_property name="ObjectShortName">clear_acc_in</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/drain_en_in">
+         <obj_property name="ElementShortName">drain_en_in</obj_property>
+         <obj_property name="ObjectShortName">drain_en_in</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/act_in">
+         <obj_property name="ElementShortName">act_in[0:3][7:0]</obj_property>
+         <obj_property name="ObjectShortName">act_in[0:3][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/act_valid_in">
+         <obj_property name="ElementShortName">act_valid_in[0:3]</obj_property>
+         <obj_property name="ObjectShortName">act_valid_in[0:3]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/weight_in">
+         <obj_property name="ElementShortName">weight_in[0:7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">weight_in[0:7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/weight_valid_in">
+         <obj_property name="ElementShortName">weight_valid_in[0:7]</obj_property>
+         <obj_property name="ObjectShortName">weight_valid_in[0:7]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/acc_result_out">
+         <obj_property name="ElementShortName">acc_result_out[0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">acc_result_out[0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/acc_result_valid_out">
+         <obj_property name="ElementShortName">acc_result_valid_out[0:7]</obj_property>
+         <obj_property name="ObjectShortName">acc_result_valid_out[0:7]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/act_grid">
+         <obj_property name="ElementShortName">act_grid[0:3][0:8][7:0]</obj_property>
+         <obj_property name="ObjectShortName">act_grid[0:3][0:8][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/act_valid_grid">
+         <obj_property name="ElementShortName">act_valid_grid[0:3][0:8]</obj_property>
+         <obj_property name="ObjectShortName">act_valid_grid[0:3][0:8]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/weight_grid">
+         <obj_property name="ElementShortName">weight_grid[0:4][0:7][7:0]</obj_property>
+         <obj_property name="ObjectShortName">weight_grid[0:4][0:7][7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/weight_valid_grid">
+         <obj_property name="ElementShortName">weight_valid_grid[0:4][0:7]</obj_property>
+         <obj_property name="ObjectShortName">weight_valid_grid[0:4][0:7]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/acc_grid">
+         <obj_property name="ElementShortName">acc_grid[0:4][0:7][31:0]</obj_property>
+         <obj_property name="ObjectShortName">acc_grid[0:4][0:7][31:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_systolic_array/acc_valid_grid">
+         <obj_property name="ElementShortName">acc_valid_grid[0:4][0:7]</obj_property>
+         <obj_property name="ObjectShortName">acc_valid_grid[0:4][0:7]</obj_property>
+      </wvobject>
+   </wvobject>
+   <wvobject type="group" fp_name="group275">
+      <obj_property name="label">tile_ctrl_fsm</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/tile_start">
+         <obj_property name="ElementShortName">tile_start</obj_property>
+         <obj_property name="ObjectShortName">tile_start</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/a_base_addr">
+         <obj_property name="ElementShortName">a_base_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">a_base_addr[9:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/b_base_addr">
+         <obj_property name="ElementShortName">b_base_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">b_base_addr[9:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/bias_addr">
+         <obj_property name="ElementShortName">bias_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_addr[7:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/k_len">
+         <obj_property name="ElementShortName">k_len[11:0]</obj_property>
+         <obj_property name="ObjectShortName">k_len[11:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/tile_busy">
+         <obj_property name="ElementShortName">tile_busy</obj_property>
+         <obj_property name="ObjectShortName">tile_busy</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/tile_done">
+         <obj_property name="ElementShortName">tile_done</obj_property>
+         <obj_property name="ObjectShortName">tile_done</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/a_rd_en">
+         <obj_property name="ElementShortName">a_rd_en</obj_property>
+         <obj_property name="ObjectShortName">a_rd_en</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/a_rd_addr">
+         <obj_property name="ElementShortName">a_rd_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">a_rd_addr[9:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/b_rd_en">
+         <obj_property name="ElementShortName">b_rd_en</obj_property>
+         <obj_property name="ObjectShortName">b_rd_en</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/b_rd_addr">
+         <obj_property name="ElementShortName">b_rd_addr[9:0]</obj_property>
+         <obj_property name="ObjectShortName">b_rd_addr[9:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/bias_rd_en">
+         <obj_property name="ElementShortName">bias_rd_en</obj_property>
+         <obj_property name="ObjectShortName">bias_rd_en</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/bias_rd_addr">
+         <obj_property name="ElementShortName">bias_rd_addr[7:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_rd_addr[7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/clear_acc">
+         <obj_property name="ElementShortName">clear_acc</obj_property>
+         <obj_property name="ObjectShortName">clear_acc</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/en_in">
+         <obj_property name="ElementShortName">en_in</obj_property>
+         <obj_property name="ObjectShortName">en_in</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/feed_valid">
+         <obj_property name="ElementShortName">feed_valid</obj_property>
+         <obj_property name="ObjectShortName">feed_valid</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/drain_en">
+         <obj_property name="ElementShortName">drain_en</obj_property>
+         <obj_property name="ObjectShortName">drain_en</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/drain_req">
+         <obj_property name="ElementShortName">drain_req</obj_property>
+         <obj_property name="ObjectShortName">drain_req</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/drain_ready">
+         <obj_property name="ElementShortName">drain_ready</obj_property>
+         <obj_property name="ObjectShortName">drain_ready</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/state">
+         <obj_property name="ElementShortName">state[2:0]</obj_property>
+         <obj_property name="ObjectShortName">state[2:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/next_state">
+         <obj_property name="ElementShortName">next_state[2:0]</obj_property>
+         <obj_property name="ObjectShortName">next_state[2:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/a_base_q">
+         <obj_property name="ElementShortName">a_base_q[9:0]</obj_property>
+         <obj_property name="ObjectShortName">a_base_q[9:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/b_base_q">
+         <obj_property name="ElementShortName">b_base_q[9:0]</obj_property>
+         <obj_property name="ObjectShortName">b_base_q[9:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/bias_addr_q">
+         <obj_property name="ElementShortName">bias_addr_q[7:0]</obj_property>
+         <obj_property name="ObjectShortName">bias_addr_q[7:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/k_len_q">
+         <obj_property name="ElementShortName">k_len_q[11:0]</obj_property>
+         <obj_property name="ObjectShortName">k_len_q[11:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/k_cnt">
+         <obj_property name="ElementShortName">k_cnt[11:0]</obj_property>
+         <obj_property name="ObjectShortName">k_cnt[11:0]</obj_property>
+         <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/flush_cnt">
+         <obj_property name="ElementShortName">flush_cnt[3:0]</obj_property>
+         <obj_property name="ObjectShortName">flush_cnt[3:0]</obj_property>
+      </wvobject>
+      <wvobject type="array" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/drain_cnt">
+         <obj_property name="ElementShortName">drain_cnt[2:0]</obj_property>
+         <obj_property name="ObjectShortName">drain_cnt[2:0]</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/feed_pipe_q">
+         <obj_property name="ElementShortName">feed_pipe_q</obj_property>
+         <obj_property name="ObjectShortName">feed_pipe_q</obj_property>
+      </wvobject>
+      <wvobject type="logic" fp_name="/tb_tiny_npu_top/dut/u_tile/u_tile_ctrl/flush_pipe_q">
+         <obj_property name="ElementShortName">flush_pipe_q</obj_property>
+         <obj_property name="ObjectShortName">flush_pipe_q</obj_property>
+      </wvobject>
+   </wvobject>
+</wave_config>
