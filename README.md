@@ -35,24 +35,12 @@ An Output-Stationary (OS) systolic Neural Processing Unit (NPU) tile prototype b
 * **Multi-Tile & Chained Layer Execution:** Support multi-tile matrix multiplication across larger $M, N, K$ dimensions, partial-sum accumulation across tiles, and direct tile-to-tile or activation-buffer chaining to reduce host/DMA intervention.
 * **DMA & Bus Enhancements:** Add backpressure/burst control on the DMA ingress path, explicit error/underflow/overflow status flags in CSRs, and scatter-gather or descriptor-queue support.
 * **Verification & PPA Benchmarking:** Build a constrained-random SystemVerilog/cocotb testbench with golden reference models across edge cases (`k_len = 1`, saturation boundaries, `soft_clear` mid-stream, backpressure) and run synthesis/STA to measure area, power, and maximum clock frequency (`Fmax`).
+       ********************* Test bemch is avaliable with a single transaction and corner cases are required to test extensively***************
 ===================================================================================================================
 
-├── rtl/
-│   ├── npu_top.sv
-│   ├── dma_shim.sv
-│   ├── csr.sv
-│   ├── npu_tile.sv
-│   ├── npu_controller.sv      # FSM controller
-│   ├── frontend_srams.sv      # Act, Weight, Bias SRAMs
-│   ├── systolic_array.sv      # PE / MAC array
-│   ├── ppv.sv                 # Post-Processing Vector (ReLU, Leaky ReLU)
-│   └── op_sram.sv             # Ping-pong banks B0 & B1
-├── tb/
-├── scripts/
-└── docs/
 
 
-
+EXTRA_CONTENT(OLD Content)
 ## Architecture & Module Breakdown
 
 * **`npu-top`:** Top-level integration wrapper connecting the external DMA interface (`DMA-SHIM`), Control and Status Registers (`CSR`), and the compute core (`npu-tile`).
