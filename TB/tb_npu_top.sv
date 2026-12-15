@@ -280,118 +280,118 @@ module tb_tiny_npu_top;
         end
 
         for (int k = 0; k < TEST_K; k++) begin
+        for (int j = 0; j < C; j++) begin
+                mat_b[k][j] = 8'( (j + 1) - (k % 3) * 2 );
+            end
+        end
+        for (int j = 0; j < C; j++) begin
+            vec_bias[j] = 32'( (j - 2) * 10 );
+        end
+        // Requantization params: scale_mult = 3, scale_shift = 2 (x 0.75), ReLU=1, Signed=1
+        for (int i = 0; i < R; i++) begin
             for (int j = 0; j < C; j++) begin
-mat_b[k][j] = 8'( (j + 1) - (k % 3) * 2 );
-end
-end
-for (int j = 0; j < C; j++) begin
-vec_bias[j] = 32'( (j - 2) * 10 );
-end
-// Requantization params: scale_mult = 3, scale_shift = 2 (x 0.75), ReLU=1, Signed=1
-for (int i = 0; i < R; i++) begin
-for (int j = 0; j < C; j++) begin
 
-automatic logic signed [31:0] sum = 32'sd0;
-for (int k = 0; k < TEST_K; k++) begin
-sum += 32'(mat_a[i][k]) * 32'(mat_b[k][j]);
-end
-exp_out[i][j] = golden_ppv(sum, vec_bias[j], 1'b1, 1'b0, 1'b1, 32'sd3, 5'd2);
-end
-end
-// 2. DMA Ingress: Load Input Matrix A (Target = 2'b00, Base Addr = 0)
-axil_write(ADDR_DMA_INGRESS, {14'd0, 10'd0, 6'd0, 2'b00});
-for (int k = 0; k < TEST_K; k++) begin
-automatic logic [63:0] beat_a = 64'd0;
-for (int i = 0; i < R; i++) begin
-beat_a[i*8 +: 8] = mat_a[i][k];
-end
-axis_send_beat(beat_a, (k == TEST_K - 1));
-end
-// 3. DMA Ingress: Load Weight Matrix B (Target = 2'b01, Base Addr = 0)
-axil_write(ADDR_DMA_INGRESS, {14'd0, 10'd0, 6'd0, 2'b01});
-for (int k = 0; k < TEST_K; k++) begin
-automatic logic [63:0] beat_b = 64'd0;
-for (int j = 0; j < C; j++) begin
-beat_b[j*8 +: 8] = mat_b[k][j];
-end
-axis_send_beat(beat_b, (k == TEST_K - 1));
-end
-// 4. DMA Ingress: Load Bias Vector (Target = 2'b10, Base Addr = 0 -> 4 beats of 64-bit)
-axil_write(ADDR_DMA_INGRESS, {14'd0, 10'd0, 6'd0, 2'b10});
+                automatic logic signed [31:0] sum = 32'sd0;
+                for (int k = 0; k < TEST_K; k++) begin
+                    sum += 32'(mat_a[i][k]) * 32'(mat_b[k][j]);
+                end
+                exp_out[i][j] = golden_ppv(sum, vec_bias[j], 1'b1, 1'b0, 1'b1, 32'sd3, 5'd2);
+            end
+        end
+        // 2. DMA Ingress: Load Input Matrix A (Target = 2'b00, Base Addr = 0)
+        axil_write(ADDR_DMA_INGRESS, {14'd0, 10'd0, 6'd0, 2'b00});
+        for (int k = 0; k < TEST_K; k++) begin
+            automatic logic [63:0] beat_a = 64'd0;
+            for (int i = 0; i < R; i++) begin
+                beat_a[i*8 +: 8] = mat_a[i][k];
+            end
+            axis_send_beat(beat_a, (k == TEST_K - 1));
+        end
+        // 3. DMA Ingress: Load Weight Matrix B (Target = 2'b01, Base Addr = 0)
+        axil_write(ADDR_DMA_INGRESS, {14'd0, 10'd0, 6'd0, 2'b01});
+        for (int k = 0; k < TEST_K; k++) begin
+            automatic logic [63:0] beat_b = 64'd0;
+            for (int j = 0; j < C; j++) begin
+                beat_b[j*8 +: 8] = mat_b[k][j];
+            end
+            axis_send_beat(beat_b, (k == TEST_K - 1));
+        end
+        // 4. DMA Ingress: Load Bias Vector (Target = 2'b10, Base Addr = 0 -> 4 beats of 64-bit)
+        axil_write(ADDR_DMA_INGRESS, {14'd0, 10'd0, 6'd0, 2'b10});
         for (int b = 0; b < 4; b++) begin
             automatic logic [63:0] beat_bias;
             beat_bias = {vec_bias[b*2 + 1], vec_bias[b*2]};
             axis_send_beat(beat_bias, (b == 3));
         end
-// 5. Program Tile Descriptors & PPV Registers via AXI4-Lite
-axil_write(ADDR_A_BASE,    32'd0);
-axil_write(ADDR_B_BASE,    32'd0);
-axil_write(ADDR_BIAS_ADDR, 32'd0);
-axil_write(ADDR_K_LEN,     32'(TEST_K));
-// PPV_CTRL: scale_shift=2 ([12:8]), is_signed=1 ([2]), leaky_en=0 ([1]), relu_en=1 ([0])
-axil_write(ADDR_PPV_CTRL,  {19'd0, 5'd2, 5'd0, 1'b1, 1'b0, 1'b1});
-axil_write(ADDR_PPV_SCALE, 32'sd3);
-// 6. Launch Tile Execution with Interrupt Enabled (irq_en=1, tile_start=1)
-$display("[%0t] Launching tile execution via CSR...", $time);
-axil_write(ADDR_CTRL, 32'b0000_0101);
-// 7. Wait for Interrupt & Clear Sticky Done Bit
-wait (irq_out == 1'b1);
-$display("[%0t] IRQ asserted! Reading STATUS register...", $time);
-begin
-logic [31:0] status_val;
-axil_read(ADDR_STATUS, status_val);
-$display("[%0t] STATUS = 0x%08h (busy=%0b, done_sticky=%0b, rd_bank_valid=%0b, sat=%0b)",
-$time, status_val, status_val[0], status_val[1], status_val[2], status_val[3]);
-// W1C on bit [1] to clear irq_out
-axil_write(ADDR_STATUS, 32'h0000_0002);
-end
-// 8. Capture AXI4-Stream Master Egress Packet (R = 4 rows) with Backpressure
-for (int r = 0; r < R; r++) begin
-// Insert 2 cycles of TREADY backpressure on row 2 to verify flow control
-if (r == 2) begin
-m_axis_tready <= 1'b0;
-repeat (2) @(posedge clk);
-end
-m_axis_tready <= 1'b1;
-do begin
-@(posedge clk);
-end while (!m_axis_tvalid);
-rx_rows[r] = m_axis_tdata;
-if ((r == R - 1) && !m_axis_tlast) begin
-$error("FAIL: m_axis_tlast was not asserted on final row %0d!", r);
-errors++;
-end else if ((r < R - 1) && m_axis_tlast) begin
-$error("FAIL: m_axis_tlast asserted prematurely on row %0d!", r);
-errors++;
-end
-end
-m_axis_tready <= 1'b0;
-// 9. Compare Received Output Matrix Against Golden Model
-for (int i = 0; i < R; i++) begin
-for (int j = 0; j < C; j++) begin
-automatic logic signed [7:0] got = signed'(rx_rows[i][j*8 +: 8]);
-if (got !== exp_out[i][j]) begin
-$error("MISMATCH at [%0d][%0d]: Expected %0d, Got %0d",
-i, j, exp_out[i][j], got);
-errors++;
-end
-end
-end
-repeat (5) @(posedge clk);
-if (errors == 0) begin
-$display("====================================================");
-$display(" PASS: All %0d output elements matched golden model!", R * C);
-$display("====================================================");
-end else begin
-$display("====================================================");
-$display(" FAIL: Found %0d mismatches!", errors);
-$display("====================================================");
-end
-$finish;
-end
-// Watchdog Timeout
-initial begin
-#50000;
-$fatal(1, "TIMEOUT: Simulation hung!");
-end
+        // 5. Program Tile Descriptors & PPV Registers via AXI4-Lite
+        axil_write(ADDR_A_BASE,    32'd0);
+        axil_write(ADDR_B_BASE,    32'd0);
+        axil_write(ADDR_BIAS_ADDR, 32'd0);
+        axil_write(ADDR_K_LEN,     32'(TEST_K));
+        // PPV_CTRL: scale_shift=2 ([12:8]), is_signed=1 ([2]), leaky_en=0 ([1]), relu_en=1 ([0])
+        axil_write(ADDR_PPV_CTRL,  {19'd0, 5'd2, 5'd0, 1'b1, 1'b0, 1'b1});
+        axil_write(ADDR_PPV_SCALE, 32'sd3);
+        // 6. Launch Tile Execution with Interrupt Enabled (irq_en=1, tile_start=1)
+        $display("[%0t] Launching tile execution via CSR...", $time);
+        axil_write(ADDR_CTRL, 32'b0000_0101);
+        // 7. Wait for Interrupt & Clear Sticky Done Bit
+        wait (irq_out == 1'b1);
+        $display("[%0t] IRQ asserted! Reading STATUS register...", $time);
+        begin
+            logic [31:0] status_val;
+            axil_read(ADDR_STATUS, status_val);
+            $display("[%0t] STATUS = 0x%08h (busy=%0b, done_sticky=%0b, rd_bank_valid=%0b, sat=%0b)",
+                $time, status_val, status_val[0], status_val[1], status_val[2], status_val[3]);
+            // W1C on bit [1] to clear irq_out
+            axil_write(ADDR_STATUS, 32'h0000_0002);
+        end
+        // 8. Capture AXI4-Stream Master Egress Packet (R = 4 rows) with Backpressure
+        for (int r = 0; r < R; r++) begin
+            // Insert 2 cycles of TREADY backpressure on row 2 to verify flow control
+            if (r == 2) begin
+                m_axis_tready <= 1'b0;
+                repeat (2) @(posedge clk);
+            end
+            m_axis_tready <= 1'b1;
+            do begin
+                @(posedge clk);
+            end while (!m_axis_tvalid);
+            rx_rows[r] = m_axis_tdata;
+            if ((r == R - 1) && !m_axis_tlast) begin
+                $error("FAIL: m_axis_tlast was not asserted on final row %0d!", r);
+                errors++;
+            end else if ((r < R - 1) && m_axis_tlast) begin
+                $error("FAIL: m_axis_tlast asserted prematurely on row %0d!", r);
+                errors++;
+            end
+        end
+        m_axis_tready <= 1'b0;
+        // 9. Compare Received Output Matrix Against Golden Model
+        for (int i = 0; i < R; i++) begin
+            for (int j = 0; j < C; j++) begin
+                automatic logic signed [7:0] got = signed'(rx_rows[i][j*8 +: 8]);
+                if (got !== exp_out[i][j]) begin
+                    $error("MISMATCH at [%0d][%0d]: Expected %0d, Got %0d",
+                        i, j, exp_out[i][j], got);
+                    errors++;
+                end
+            end
+        end
+        repeat (5) @(posedge clk);
+        if (errors == 0) begin
+            $display("====================================================");
+            $display(" PASS: All %0d output elements matched golden model!", R * C);
+            $display("====================================================");
+        end else begin
+            $display("====================================================");
+            $display(" FAIL: Found %0d mismatches!", errors);
+            $display("====================================================");
+        end
+        $finish;
+    end
+    // Watchdog Timeout
+    initial begin
+        #50000;
+        $fatal(1, "TIMEOUT: Simulation hung!");
+    end
 endmodule
