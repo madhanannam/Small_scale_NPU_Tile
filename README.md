@@ -3,6 +3,7 @@
 An Output-Stationary (OS) systolic Neural Processing Unit (NPU) tile prototype built in SystemVerilog, designed with an AXI4-Lite control/status register (CSR) interface, AXI4-Stream DMA ingress/egress shim, skewed $4 \times 8$ systolic array, 4-stage post-processing vector (PPV) pipeline, and dual-bank ping-pong output SRAM.
 
 FIND IMAGES at : top_level_ARCHITECTURE and also embeded in spec
+
 FIND SPEC at : Small_Scale_NPU_Tile_SPEC/Small_Scale_NPU_Tile_SPEC_v1_x.pdf (Spec will be updated WRT bugs and improvements)
 ---
 
