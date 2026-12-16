@@ -2,9 +2,18 @@
 
 An Output-Stationary (OS) systolic Neural Processing Unit (NPU) tile prototype built in SystemVerilog, designed with an AXI4-Lite control/status register (CSR) interface, AXI4-Stream DMA ingress/egress shim, skewed $4 \times 8$ systolic array, 4-stage post-processing vector (PPV) pipeline, and dual-bank ping-pong output SRAM.
 
-FIND IMAGES at : top_level_ARCHITECTURE
-FIND SPEC at : Small_Scale_NPU_Tile_SPEC/Small_Scale_NPU_Tile_Datasheet_fixed.pdf
+FIND IMAGES at : top_level_ARCHITECTURE and also embeded in spec
+FIND SPEC at : Small_Scale_NPU_Tile_SPEC/Small_Scale_NPU_Tile_SPEC_v1_x.pdf (Spec will be updated WRT bugs and improvements)
 ---
+
+## Project Background
+## Origin & 2-Week Learning Sprint
+
+While I came into this project with a background in RTL design and AMBA protocols, I had **zero prior experience in AI hardware accelerators or NPU microarchitecture**. Over a focused **2-week sprint**, I learned the domain from scratch and built the entire IP block end-to-end:
+
+- **Week 1 — NPU Fundamentals & Compute Core:** Learned systolic array dataflows, INT8 quantization, and output-stationary accumulation from the ground up—implementing the Processing Elements (PEs), input skewing, and post-processing vector pipeline in SystemVerilog.
+- **Week 2 — Integration & Verification:** Wrapped the compute core with AXI4-Lite CSRs and AXI4-Stream DMA interfaces, and built a self-checking testbench with a golden reference model and corner-case stimulus.
+
 
 ##  Note & Prototype Perspective
 
@@ -37,7 +46,7 @@ FIND SPEC at : Small_Scale_NPU_Tile_SPEC/Small_Scale_NPU_Tile_Datasheet_fixed.pd
 * **Multi-Tile & Chained Layer Execution:** Support multi-tile matrix multiplication across larger $M, N, K$ dimensions, partial-sum accumulation across tiles, and direct tile-to-tile or activation-buffer chaining to reduce host/DMA intervention.
 * **DMA & Bus Enhancements:** Add backpressure/burst control on the DMA ingress path, explicit error/underflow/overflow status flags in CSRs, and scatter-gather or descriptor-queue support.
 * **Verification & PPA Benchmarking:** Build a constrained-random SystemVerilog/cocotb testbench with golden reference models across edge cases (`k_len = 1`, saturation boundaries, `soft_clear` mid-stream, backpressure) and run synthesis/STA to measure area, power, and maximum clock frequency (`Fmax`).
-       ********************* Test bemch is avaliable with a single transaction and corner cases are required to test extensively***************
+       ********************* Test benches are avaliable with a single transaction, multiple transactions and corner cases  ***************
 ===================================================================================================================
 
 
