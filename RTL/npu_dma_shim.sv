@@ -171,7 +171,7 @@ module tiny_npu_dma_shim #(
                 EG_IDLE: begin
                     m_axis_tvalid <= 1'b0;
                     stream_row_q  <= '0;
-                    if (rd_bank_valid) begin
+                    if (rd_bank_valid && !rd_bank_done_ack) begin //bug fixedby adding "!rd_bank_done_ack". BUG:In tiny_npu_dma_shim.sv, EG_IDLE started prefetching Row 0 one cycle early on the still-asserted rd_bank_valid of the retiring bank before the registered rd_bank_done_ack pulse flipped rd_bank to the new bank, which we fixed by gating the transition with if (rd_bank_valid && !rd_bank_done_ack).
                         rd_row_addr <= '0;
                         rd_en       <= 1'b1;
                         eg_state    <= EG_PREFETCH;
